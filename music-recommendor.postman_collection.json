@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "Music Recommender API",
+    "description": "Postman collection for the Music Recommender FastAPI backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health",
+            "description": "Check if the backend is running and which services are configured"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Spotify Login",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/auth/spotify/login",
+            "description": "Redirect to Spotify OAuth. Open in browser, not Postman."
+          }
+        },
+        {
+          "name": "Auth Status",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/auth/me",
+            "description": "Check current Spotify auth status"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/logout",
+            "description": "Disconnect Spotify session"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recommendations",
+      "item": [
+        {
+          "name": "Get Recommendations",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/recommendations",
+            "description": "Get 10 recommended songs based on your repository"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repository - Artists",
+      "item": [
+        {
+          "name": "List Artists",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/repository/artists"
+          }
+        },
+        {
+          "name": "Add Artist",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/repository/artists",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Radiohead\"}"
+            }
+          }
+        },
+        {
+          "name": "Remove Artist",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/repository/artists/1",
+            "description": "Replace 1 with the actual artist ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repository - Genres",
+      "item": [
+        {
+          "name": "List Genres",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/repository/genres"
+          }
+        },
+        {
+          "name": "Add Genre",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/repository/genres",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"indie rock\"}"
+            }
+          }
+        },
+        {
+          "name": "Remove Genre",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/repository/genres/1",
+            "description": "Replace 1 with the actual genre ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repository - Songs",
+      "item": [
+        {
+          "name": "List Liked Songs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/repository/songs"
+          }
+        },
+        {
+          "name": "Import Spotify Liked Songs",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/repository/import-spotify",
+            "description": "Requires active Spotify session"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Likes",
+      "item": [
+        {
+          "name": "Like a Song",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/like",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Creep\",\n  \"artist\": \"Radiohead\",\n  \"genre\": \"alternative rock\",\n  \"lastfm_url\": \"https://www.last.fm/music/Radiohead/_/Creep\",\n  \"spotify_id\": null,\n  \"preview_url\": null,\n  \"album_art\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Unlike a Song",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/like/1",
+            "description": "Replace 1 with the actual song ID from /repository/songs"
+          }
+        }
+      ]
+    }
+  ]
+}
